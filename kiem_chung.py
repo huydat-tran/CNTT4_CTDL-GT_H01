@@ -1,6 +1,7 @@
 """Mục 4.8 (Pha 2): chạy roi_hang với 4 trường hợp biên và in kết quả. Không sửa file này.
 Chạy trong thư mục vaxpoint: python kiem_chung.py
 """
+
 from hang_doi import LinkedQueue
 
 
@@ -12,8 +13,10 @@ def tao(*ds_ma_tiem):
 
 
 def in_hang(q):
-    return (f"to_list() = {q.to_list()}; size() = {q.size()}; "
-            f"head is None: {q.head is None}; tail is None: {q.tail is None}")
+    return (
+        f"to_list() = {q.to_list()}; size() = {q.size()}; "
+        f"head is None: {q.head is None}; tail is None: {q.tail is None}"
+    )
 
 
 def truong_hop(so, ten, viec):
@@ -50,7 +53,9 @@ def th4():
     print(f"   roi_hang trả {kq}; {in_hang(q)}")
 
 
-truong_hop(1, "Hàng rỗng, gọi roi_hang(\"VX-111\")", th1)
+truong_hop(1, 'Hàng rỗng, gọi roi_hang("VX-111")', th1)
 truong_hop(2, "Hàng chỉ có VX-111, khách tiêm đó rời hàng", th2)
-truong_hop(3, "Hàng VX-111, VX-222, VX-333; khách tiêm cuối rời hàng, sau đó thêm VX-444", th3)
-truong_hop(4, "Hàng VX-111, VX-222; gọi roi_hang(\"VX-999\") (không có trong hàng)", th4)
+truong_hop(
+    3, "Hàng VX-111, VX-222, VX-333; khách tiêm cuối rời hàng, sau đó thêm VX-444", th3
+)
+truong_hop(4, 'Hàng VX-111, VX-222; gọi roi_hang("VX-999") (không có trong hàng)', th4)

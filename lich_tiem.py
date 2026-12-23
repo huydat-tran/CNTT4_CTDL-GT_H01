@@ -71,6 +71,8 @@ class LichTiem:
 
         self._lam_lai.push(thao_tac)
 
+        return thao_tac[1]
+
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
@@ -84,3 +86,7 @@ class LichTiem:
             self.ds_tiem.pop(thao_tac[2])
         else:
             self.ds_tiem.append(thao_tac[1])
+
+        self._lich_su.push(thao_tac)
+
+        return thao_tac[1]

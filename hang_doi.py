@@ -57,7 +57,7 @@ class LinkedQueue:
 
         value = self.peek()
         self.head = self.head.next
-        if self.is_empty:
+        if self.is_empty():
             self.tail = None
 
         self._size -= 1
@@ -72,5 +72,24 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        if self.is_empty():
+            return False
+
+        # Trường hợp node cần bỏ ở đầu hàng (hoặc là node duy nhất)
+        if self.head.value == value:
+            self.dequeue()
+            return True
+
+        # Trường hợp node cần bỏ ở giữa hoặc cuối hàng
+        current = self.head
+        while current.next is not None:
+            if current.next.value == value:
+                target = current.next
+                current.next = target.next
+                if target is self.tail:
+                    self.tail = current
+                self._size -= 1
+                return True
+            current = current.next
+
+        return False
